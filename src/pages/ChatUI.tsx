@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, Send, Trash2, RefreshCw } from "lucide-react";
+import { Loader2, Send, RefreshCw } from "lucide-react";
 
 // Ajusta estas rutas a tu estructura
-import { avatarFallback, bubbleStyles, classNames, hhmm, mapApiToChatMessages } from "../utils";
+import { avatarFallback, bubbleStyles, classNames, hhmm, mapApiToChatMessages, uuidv4 } from "../utils";
 import type { ApiMessage, ChatMessage } from "../types/chart-message";
 import type { ChatUIProps } from "../types/chat-ui-props";
 import { createThreadUseCase, postQuestionUseCase } from "../actions";
@@ -63,7 +63,7 @@ export const ChatUI = ({
         setInput("");
         setMessages([
             {
-                id: crypto.randomUUID(),
+                id:  uuidv4(),
                 role: "system",
                 content: "Creando un nuevo hilo…",
                 time: hhmm(),
@@ -78,7 +78,7 @@ export const ChatUI = ({
 
             setMessages([
                 {
-                    id: crypto.randomUUID(),
+                    id:  uuidv4(),
                     role: "assistant",
                     content: "Nuevo hilo creado. ¿En qué puedo ayudarte?",
                     time: hhmm(),
@@ -88,7 +88,7 @@ export const ChatUI = ({
             console.error(e);
             setMessages([
                 {
-                    id: crypto.randomUUID(),
+                    id:  uuidv4(),
                     role: "system",
                     content: "No se pudo crear un nuevo hilo. Intenta nuevamente.",
                     time: hhmm(),
@@ -114,7 +114,7 @@ export const ChatUI = ({
                 setMessages((prev) => [
                     ...prev,
                     {
-                        id: crypto.randomUUID(),
+                        id:  uuidv4(),
                         role: "system",
                         content: "No se pudo crear el hilo. Intenta nuevamente.",
                         time: hhmm(),
@@ -126,7 +126,7 @@ export const ChatUI = ({
 
         // 1) Agregamos el mensaje del usuario localmente
         const userMsg: ChatMessage = {
-            id: crypto.randomUUID(),
+            id:  uuidv4(),
             role: "user",
             content: text,
             time: hhmm(),
@@ -151,7 +151,7 @@ export const ChatUI = ({
                 setMessages((prev) => [
                     ...prev,
                     {
-                        id: crypto.randomUUID(),
+                        id:  uuidv4(),
                         role: "assistant",
                         content: "No recibí respuesta del asistente.",
                         time: hhmm(),
@@ -163,7 +163,7 @@ export const ChatUI = ({
             setMessages((prev) => [
                 ...prev,
                 {
-                    id: crypto.randomUUID(),
+                    id:  uuidv4(),
                     role: "system",
                     content: `Error al consultar la API: ${err?.message ?? "Desconocido"}`,
                     time: hhmm(),
